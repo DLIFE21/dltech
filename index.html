@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#080808">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DLIFE Technologies | Especialistas Apple</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +52,7 @@
       left: 0;
       width: 100%;
       height: 1px;
-      background: #0071e3;
+      background: #e77a35;
       opacity: 0;
       animation: slideIn 0.3s ease forwards;
     }
@@ -132,7 +133,7 @@
       letter-spacing: -0.3px;
     }
     .btn-slide {
-      background: #0071e3;
+      background: #e77a35;
       color: white;
       padding: 12px 32px;
       border-radius: 980px;
@@ -145,7 +146,7 @@
       border: none;
     }
     .btn-slide:hover {
-      background: #0056b3;
+      background: #b95720;
       transform: scale(1.02);
     }
 
@@ -215,7 +216,7 @@
     }
     .card-icon {
       font-size: 2.8rem;
-      color: #0071e3;
+      color: #e77a35;
       margin-bottom: 1.5rem;
       display: inline-block;
     }
@@ -259,7 +260,7 @@
     }
     .social-links a:hover {
       color: #ffffff;
-      background: rgba(0, 113, 227, 0.15);
+      background: rgba(231,122,53, 0.15);
       transform: translateY(-4px);
     }
     .footer-text {
@@ -341,11 +342,11 @@
     .reveal-veil.fade-out { opacity: 0; pointer-events: none; }
     .reveal-content { max-width: 480px; }
     .reveal-logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; color: #f5f5f7; margin-bottom: 2.5rem; }
-    .reveal-pulse { width: 10px; height: 10px; background: #0071e3; border-radius: 50%; margin: 0 auto 2rem; animation: pulseGlow 2s infinite; }
+    .reveal-pulse { width: 10px; height: 10px; background: #e77a35; border-radius: 50%; margin: 0 auto 2rem; animation: pulseGlow 2s infinite; }
     @keyframes pulseGlow {
-      0% { box-shadow: 0 0 0 0 rgba(0,113,227,0.6); }
-      70% { box-shadow: 0 0 0 16px rgba(0,113,227,0); }
-      100% { box-shadow: 0 0 0 0 rgba(0,113,227,0); }
+      0% { box-shadow: 0 0 0 0 rgba(231,122,53,0.6); }
+      70% { box-shadow: 0 0 0 16px rgba(231,122,53,0); }
+      100% { box-shadow: 0 0 0 0 rgba(231,122,53,0); }
     }
     .reveal-title { font-size: clamp(2.1rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -1px; margin-bottom: 0.5rem; }
     .reveal-subtitle { font-size: 1.05rem; color: #a1a1a6; font-weight: 300; margin-bottom: 2.5rem; letter-spacing: -0.2px; }
@@ -359,160 +360,130 @@
       .countdown-unit span { font-size: 1.4rem; }
     }
   </style>
-</head>
-<body>
-  <!-- Velo de revelacion: oculta la pagina hasta la fecha programada -->
-  <div id="revealVeil" class="reveal-veil">
-    <div class="reveal-content">
-      <div class="reveal-logo">DLIFE</div>
-      <div class="reveal-pulse"></div>
-      <h1 class="reveal-title">Ya viene.</h1>
-      <p class="reveal-subtitle">Ya está llegando a ti en breve.</p>
-      <div class="reveal-countdown">
-        <div class="countdown-unit"><span id="cdDays">00</span><label>Días</label></div>
-        <div class="countdown-unit"><span id="cdHours">00</span><label>Horas</label></div>
-        <div class="countdown-unit"><span id="cdMinutes">00</span><label>Min</label></div>
-        <div class="countdown-unit"><span id="cdSeconds">00</span><label>Seg</label></div>
-      </div>
-    </div>
-  </div>
-  <script>
-    (function() {
-      // Fecha de revelacion: 26 de junio de 2026, 8:26 PM (hora Republica Dominicana, UTC-4)
-      const revealDate = new Date('2026-06-26T20:26:00-04:00').getTime();
-      const veil = document.getElementById('revealVeil');
-      if (!veil) return;
-
-      function pad(n) { return String(n).padStart(2, '0'); }
-
-      function tick() {
-        const now = Date.now();
-        const diff = revealDate - now;
-
-        if (diff <= 0) {
-          veil.classList.add('fade-out');
-          document.body.classList.remove('veiled');
-          clearInterval(timer);
-          setTimeout(() => veil.remove(), 900);
-          return;
-        }
-
-        document.body.classList.add('veiled');
-        const days = Math.floor(diff / 86400000);
-        const hours = Math.floor((diff % 86400000) / 3600000);
-        const minutes = Math.floor((diff % 3600000) / 60000);
-        const seconds = Math.floor((diff % 60000) / 1000);
-
-        document.getElementById('cdDays').textContent = pad(days);
-        document.getElementById('cdHours').textContent = pad(hours);
-        document.getElementById('cdMinutes').textContent = pad(minutes);
-        document.getElementById('cdSeconds').textContent = pad(seconds);
-      }
-
-      tick();
-      const timer = setInterval(tick, 1000);
-    })();
-  </script>
-
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design-system.css">
+  <script src="ui.js" defer></script>
+<style>
+/* Inicio DLIFE */
+.home-page .dl-hero{position:relative;min-height:650px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;padding:72px clamp(24px,7vw,110px);background:radial-gradient(ellipse at 75% 45%,#403025 0%,#15110f 35%,#080808 72%)}
+.dl-hero-copy{position:relative;z-index:2;max-width:660px}
+.dl-eyebrow{display:flex;align-items:center;gap:10px;color:#eaa375;font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+.dl-eyebrow:before{content:"";width:24px;height:1px;background:#e77a35}
+.home-page .dl-hero h1{font-size:clamp(3rem,6vw,6rem);line-height:1.02;letter-spacing:-.065em;margin:28px 0 24px;font-weight:600}
+.dl-hero h1 span{color:#e99b68}
+.dl-intro{max-width:460px;color:#d2c9bf;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.7}
+.dl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.dl-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-size:.95rem;font-weight:600;transition:transform .2s,background .2s}
+.dl-actions a:hover{transform:translateY(-2px)}
+.dl-actions .dl-primary{background:#e77a35;color:#120b07}
+.dl-actions .dl-secondary{border:1px solid rgba(245,241,233,.4);color:#f5f1e9;background:rgba(15,14,13,.4)}
+.dl-hero-visual{position:relative;height:100%;min-height:430px;display:flex;align-items:center;justify-content:center}
+.dl-hero-visual:before{content:"";position:absolute;width:min(34vw,450px);aspect-ratio:1;border:1px solid rgba(231,122,53,.28);border-radius:50%;box-shadow:0 0 100px rgba(231,122,53,.09),inset 0 0 80px rgba(231,122,53,.06)}
+.dl-hero-visual img{position:relative;width:min(100%,650px);max-height:520px;object-fit:cover;aspect-ratio:1.15;border-radius:48% 48% 36% 36%;mask-image:radial-gradient(ellipse,#000 45%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse,#000 45%,transparent 75%)}
+.dl-visual-label{position:absolute;bottom:10%;right:4%;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#d1b4a0}
+.dl-paths{max-width:1400px;margin:auto;padding:clamp(64px,8vw,112px) clamp(24px,5vw,72px)}
+.dl-section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.dl-section-head h2{font-size:clamp(2.2rem,4vw,3.8rem);letter-spacing:-.05em;line-height:1.1;margin-top:14px}
+.dl-section-head p{max-width:300px;color:#b7ada1}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dl-path{display:flex;flex-direction:column;min-height:270px;padding:30px;border:1px solid rgba(245,241,233,.13);border-radius:22px;background:linear-gradient(145deg,#211d1a,#11100f);transition:transform .25s,border-color .25s}
+.dl-path:hover{transform:translateY(-5px);border-color:rgba(231,122,53,.6)}
+.dl-path-top{display:flex;justify-content:space-between;color:#e79a69;font-size:.8rem;letter-spacing:.1em}
+.dl-path h3{font-size:1.5rem;margin-top:auto;letter-spacing:-.03em}
+.dl-path p{color:#b7ada1;margin:8px 0 22px;max-width:270px}
+.dl-path-link{color:#f5f1e9;font-size:.9rem;font-weight:600}
+.dl-contact{margin:0 clamp(24px,5vw,72px) 80px;padding:clamp(32px,5vw,64px);border-radius:24px;background:linear-gradient(110deg,#302017,#161311);border:1px solid rgba(231,122,53,.22);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.dl-contact h2{font-size:clamp(1.8rem,3vw,3rem);letter-spacing:-.045em;line-height:1.15;margin:12px 0}
+.dl-contact p{color:#c9bdb2;max-width:540px}
+.dl-contact a{flex:none;color:#130b07;background:#e77a35;padding:14px 24px;border-radius:999px;font-weight:600}
+@media(max-width:768px){.home-page .dl-hero{grid-template-columns:1fr;padding:56px 24px 32px;min-height:0}.home-page .dl-hero h1{font-size:clamp(3rem,12vw,4.8rem)}.dl-hero-visual{min-height:260px;height:300px}.dl-hero-visual:before{width:260px}.dl-hero-visual img{height:300px;width:100%}.dl-section-head{display:block}.dl-section-head p{margin-top:16px}.dl-grid{grid-template-columns:1fr}.dl-path{min-height:220px}.dl-contact{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.dl-path,.dl-actions a{transition:none}}
+</style>
+<style>
+.home-page .product-showcase{min-width:0;min-height:430px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.home-page .product-showcase:before{z-index:0;pointer-events:none}
+.home-page .product-stage{position:relative;width:min(100%,560px);height:clamp(280px,32vw,430px);z-index:1;overflow:hidden;border:1px solid rgba(245,241,233,.15);border-radius:28px;background:#171411;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.home-page .product-frame{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s;pointer-events:none}
+.home-page .product-frame.is-current{opacity:1;visibility:visible}
+.home-page .product-frame:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.9));pointer-events:none}
+.home-page .product-showcase .product-frame img{display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;border-radius:0;mask-image:none;-webkit-mask-image:none}
+.product-name{position:absolute;z-index:2;bottom:22px;left:24px;right:24px;color:white;font-size:clamp(1.05rem,1.4vw,1.4rem);font-weight:600;letter-spacing:-.02em}
+.home-page .product-controls{position:relative;z-index:2;display:flex;align-items:center;gap:8px}
+.home-page .product-controls[hidden]{display:none}
+.home-page .product-controls button{min-width:44px;min-height:44px;padding:8px 14px;color:#f5f1e9!important;background:#27211d!important;border:1px solid rgba(245,241,233,.2)!important;border-radius:999px;font:inherit;cursor:pointer}
+.home-page .product-controls button:hover{background:#3d3028!important}
+.product-count{font-size:.78rem;letter-spacing:.08em;color:#cbb6a7;padding:0 8px}
+@media(max-width:768px){.home-page .product-showcase{height:auto;min-height:0;margin-top:28px}.home-page .product-stage{height:280px;width:100%}}
+@media(prefers-reduced-motion:reduce){.home-page .product-frame{transition:none}}
+</style></head>
+<body class="home-page">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
   <!-- Navigation -->
-  <nav class="navbar">
-    <div class="logo">DLIFE</div>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Inicio</a></li>
+  <nav class="navbar" aria-label="Navegación principal">
+    <a class="logo" href="index.html" aria-label="DLIFE, inicio">DLIFE</a>
+    <ul class="nav-links" id="primary-menu">
+      <li><a href="index.html" class="active" aria-current="page">Inicio</a></li>
       <li><a href="ventas.html">Ventas</a></li>
       <li><a href="reparacion.html">Reparación</a></li>
       <li><a href="accesorios.html">Accesorios</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li><li><a href="ayuda.html">Ayuda</a></li>
     </ul>
-    <a href="https://www.instagram.com/dl_technologies01" target="_blank" class="nav-icon" aria-label="Instagram">
+    <a href="https://www.instagram.com/dl_technologies01" target="_blank" rel="noopener noreferrer" class="nav-icon" aria-label="Instagram">
       <i class="fab fa-instagram"></i>
     </a>
-    <button class="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <button type="button" class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-menu">☰</button>
   </nav>
 
-  <!-- Hero Slider -->
-  <div class="hero-slider">
-    <!-- Slide 1: MacBook Pro M4 -->
-    <div class="slide active" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://i.imgur.com/uhLEMsQ.jpeg');">
-      <div class="slide-content">
-        <h2>MacBook Pro M4</h2>
-        <p>Potencia incomparable. Hasta 22 horas de batería.</p>
-        <a href="ventas.html" class="btn-slide">Explorar →</a>
+  <main id="contenido">
+    <section class="dl-hero">
+      <div class="dl-hero-copy">
+        <div class="dl-eyebrow">DLIFE Technologies · Santo Domingo</div>
+        <h1>Tu tecnología Apple, <span>en buenas manos.</span></h1>
+        <p class="dl-intro">Equipos, reparación y accesorios para acompañarte en cada momento.</p>
+        <div class="dl-actions">
+          <a class="dl-primary" href="ventas.html">Explorar equipos <span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="dl-secondary" href="reparacion.html">Solicitar reparación <span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
       </div>
-    </div>
-    <!-- Slide 2: MacBook Air M4 -->
-    <div class="slide" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://i.imgur.com/z0XkEtS.png');">
-      <div class="slide-content">
-        <h2>MacBook Air M4</h2>
-        <p>Ultraligero y extraordinariamente capaz.</p>
-        <a href="ventas.html" class="btn-slide">Ver modelos →</a>
+      <div class="dl-hero-visual product-showcase" role="region" aria-label="Equipos destacados">
+        <div class="product-stage"><div class="product-frame is-current" aria-hidden="false"><img src="https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg" alt="iPhone 18 Pro Max" fetchpriority="high"><span class="product-name">iPhone 18 Pro Max</span></div>
+<div class="product-frame" aria-hidden="true"><img src="https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-hero-251015_big.jpg.large.jpg" alt="iPad Pro M5" loading="lazy"><span class="product-name">iPad Pro M5</span></div>
+<div class="product-frame" aria-hidden="true"><img src="https://www.apple.com/newsroom/images/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/article/Apple-Watch-Series-12-2up-260909_big.jpg.large.jpg" alt="Apple Watch Series 12" loading="lazy"><span class="product-name">Apple Watch Series 12</span></div>
+<div class="product-frame" aria-hidden="true"><img src="https://www.apple.com/newsroom/images/2026/10/apple-introduces-the-new-14-inch-macbook-pro-with-m6/article/Apple-MacBook-Pro-14-in-with-M6-hero-261027_big.jpg.large.jpg" alt="MacBook Pro M6" loading="lazy"><span class="product-name">MacBook Pro M6</span></div>
+<div class="product-frame" aria-hidden="true"><img src="https://www.apple.com/newsroom/images/2026/10/apple-unveils-new-imac-with-m6/article/Apple-iMac-with-M6-hero-261027_big.jpg.large.jpg" alt="iMac M6" loading="lazy"><span class="product-name">iMac M6</span></div></div>
+        <div class="product-controls" hidden>
+          <button type="button" class="product-prev" aria-label="Ver equipo anterior">←</button>
+          <span class="product-count" aria-hidden="true">01 / 05</span>
+          <button type="button" class="product-next" aria-label="Ver equipo siguiente">→</button>
+          <button type="button" class="product-pause">Pausar</button>
+        </div>
       </div>
-    </div>
-    <!-- Slide 3: Accesorios -->
-    <div class="slide" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://i.imgur.com/5F5zoWi.jpeg');">
-      <div class="slide-content">
-        <h2>Accesorios Certificados</h2>
-        <p>Amplifica tu experiencia con lo mejor del ecosistema Apple.</p>
-        <a href="accesorios.html" class="btn-slide">Descubrir →</a>
+    </section>
+    <section class="dl-paths" aria-labelledby="paths-title">
+      <div class="dl-section-head">
+        <div><div class="dl-eyebrow">Todo en un lugar</div><h2 id="paths-title">¿Qué necesitas hoy?</h2></div>
+        <p>Encuentra lo que buscas y da el siguiente paso con DLIFE.</p>
       </div>
-    </div>
-    <!-- Slide 4: Adaptador 35W -->
-    <div class="slide" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://i.imgur.com/EampaUu.jpeg');">
-      <div class="slide-content">
-        <h2>Adaptador 35W Dual USB-C</h2>
-        <p>Carga potente en un tamaño compacto.</p>
-        <a href="accesorios.html" class="btn-slide">Conocer más →</a>
+      <div class="dl-grid">
+        <a class="dl-path" href="ventas.html">
+          <div class="dl-path-top"><span>01 / EQUIPOS</span><span aria-hidden="true">↗</span></div>
+          <h3>Encuentra tu equipo.</h3><p>Explora nuestra selección de dispositivos Apple.</p><span class="dl-path-link">Ver equipos →</span>
+        </a>
+        <a class="dl-path" href="reparacion.html">
+          <div class="dl-path-top"><span>02 / REPARACIÓN</span><span aria-hidden="true">↗</span></div>
+          <h3>Cuida lo que te acompaña.</h3><p>Cuéntanos qué necesita tu dispositivo y solicita una reparación.</p><span class="dl-path-link">Solicitar reparación →</span>
+        </a>
+        <a class="dl-path" href="accesorios.html">
+          <div class="dl-path-top"><span>03 / ACCESORIOS</span><span aria-hidden="true">↗</span></div>
+          <h3>Completa tu experiencia.</h3><p>Descubre accesorios para tu día a día y tus dispositivos.</p><span class="dl-path-link">Ver accesorios →</span>
+        </a>
       </div>
-    </div>
-    <!-- Slide 5: Belkin UltraCharge -->
-    <div class="slide" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://i.imgur.com/pjwcpVF.jpeg');">
-      <div class="slide-content">
-        <h2>Belkin UltraCharge Pro</h2>
-        <p>Carga magnética convertible para tu espacio.</p>
-        <a href="accesorios.html" class="btn-slide">Ver detalle →</a>
-      </div>
-    </div>
-    <!-- Slide 6: AirTag 4 pack -->
-    <div class="slide" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://i.imgur.com/Zx3verj.jpeg');">
-      <div class="slide-content">
-        <h2>AirTag 4 pack</h2>
-        <p>Localiza tus objetos en la red Encontrar.</p>
-        <a href="accesorios.html" class="btn-slide">Comprar →</a>
-      </div>
-    </div>
-    <!-- Slide 7: Aqara Smart Lock -->
-    <div class="slide" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://i.imgur.com/AIJN8cU.jpeg');">
-      <div class="slide-content">
-        <h2>Aqara Smart Lock U400</h2>
-        <p>Seguridad inteligente compatible con HomeKit.</p>
-        <a href="accesorios.html" class="btn-slide">Explorar →</a>
-      </div>
-    </div>
-    <!-- Slider Dots -->
-    <div class="slider-dots" id="sliderDots"></div>
-  </div>
-
-  <!-- Services Section -->
-  <section class="services">
-    <h2>Nuestros servicios</h2>
-    <p>Todo lo que necesitas para tu universo Apple</p>
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-laptop"></i></div>
-        <h3>Venta de equipos</h3>
-        <p>Los últimos modelos de Apple con garantía, disponibilidad inmediata y precio competitivo.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-tools"></i></div>
-        <h3>Reparación exprés</h3>
-        <p>Diagnóstico preciso, reparaciones garantizadas y servicio rápido sin comprometer la calidad.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon"><i class="fas fa-headphones"></i></div>
-        <h3>Accesorios originales</h3>
-        <p>Accesorios certificados que potencian tu experiencia dentro del ecosistema Apple.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+    <section class="dl-contact" aria-labelledby="contact-title">
+      <div><div class="dl-eyebrow">Estamos para ayudarte</div><h2 id="contact-title">Hablemos de tecnología.</h2><p>¿Tienes dudas sobre un equipo o necesitas ayuda con una reparación? Escríbenos y conversemos.</p></div>
+      <a href="https://wa.me/18292890243" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp ↗</a>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="apple-footer">
@@ -531,75 +502,30 @@
     </div>
   </footer>
 
-  <script>
-    // Hamburger Menu
-    const menuBtn = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    
-    if (menuBtn && navLinks) {
-      menuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        menuBtn.setAttribute('aria-expanded', navLinks.classList.contains('active'));
-      });
-      
-      document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('active');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-      
-      document.addEventListener('click', (e) => {
-        if (!navLinks.contains(e.target) && !menuBtn.contains(e.target)) {
-          navLinks.classList.remove('active');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
 
-    // Slider Logic
-    const slides = document.querySelectorAll('.slide');
-    const dotsContainer = document.getElementById('sliderDots');
-    
-    if (slides.length && dotsContainer) {
-      let current = 0;
-      let interval;
-      const dots = [];
-      
-      // Create dots
-      slides.forEach((_, idx) => {
-        const dot = document.createElement('div');
-        dot.classList.add('dot');
-        if (idx === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goToSlide(idx));
-        dotsContainer.appendChild(dot);
-        dots.push(dot);
-      });
-      
-      function goToSlide(index) {
-        slides.forEach((slide, i) => {
-          slide.classList.toggle('active', i === index);
-          if (dots[i]) dots[i].classList.toggle('active', i === index);
-        });
-        current = index;
-        resetInterval();
-      }
-      
-      function nextSlide() {
-        goToSlide((current + 1) % slides.length);
-      }
-      
-      function resetInterval() {
-        clearInterval(interval);
-        interval = setInterval(nextSlide, 6000);
-      }
-      
-      // Pause on hover
-      document.querySelector('.hero-slider').addEventListener('mouseenter', () => clearInterval(interval));
-      document.querySelector('.hero-slider').addEventListener('mouseleave', resetInterval);
-      
-      resetInterval();
-    }
-  </script>
+<script>
+(() => {
+  const region = document.querySelector('.product-showcase');
+  if (!region) return;
+  const slides = [...region.querySelectorAll('.product-frame')];
+  const controls = region.querySelector('.product-controls');
+  const pause = region.querySelector('.product-pause');
+  const count = region.querySelector('.product-count');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, paused = motion.matches, timer;
+  controls.hidden = false;
+  function label(){pause.textContent = paused ? 'Reproducir' : 'Pausar'; pause.setAttribute('aria-label', paused ? 'Reproducir animación de equipos' : 'Pausar animación de equipos');}
+  function schedule(){clearInterval(timer); if(!paused && !document.hidden && !region.matches(':hover') && !region.contains(document.activeElement)) timer = setInterval(()=>show(current+1),6000);}
+  function show(index){current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.classList.toggle('is-current',i===current);slide.setAttribute('aria-hidden',String(i!==current));});count.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');schedule();}
+  region.querySelector('.product-prev').addEventListener('click',()=>show(current-1));
+  region.querySelector('.product-next').addEventListener('click',()=>show(current+1));
+  pause.addEventListener('click',()=>{paused=!paused;label();schedule();});
+  region.addEventListener('mouseenter',schedule); region.addEventListener('mouseleave',schedule);
+  region.addEventListener('focusin',schedule); region.addEventListener('focusout',()=>setTimeout(schedule,0));
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',e=>{if(e.matches)paused=true;label();schedule();});
+  label();schedule();
+})();
+</script>
 </body>
 </html>
