@@ -3,6 +3,25 @@
   const inicio = Date.parse('2026-12-19T00:00:00-04:00');
   const reapertura = Date.parse('2027-01-12T18:00:00-04:00');
   const ahora = Date.now();
+  if (document.currentScript?.hasAttribute('data-aviso-reparacion')) {
+    const aviso = document.getElementById('repairClosureNotice');
+    if (!aviso) return;
+    let temporizador;
+    function actualizarAviso() {
+      clearTimeout(temporizador);
+      const momento = Date.now();
+      aviso.hidden = momento < inicio || momento >= reapertura;
+      const siguiente = momento < inicio ? inicio : reapertura;
+      if (momento < siguiente) {
+        temporizador = setTimeout(actualizarAviso, Math.min(siguiente - momento, 2147483647));
+      }
+    }
+    actualizarAviso();
+    document.addEventListener('visibilitychange', actualizarAviso);
+    window.addEventListener('pageshow', actualizarAviso);
+    return;
+  }
+
   if (ahora < inicio || ahora >= reapertura) return;
 
   document.documentElement.classList.add('dlife-en-cierre');
